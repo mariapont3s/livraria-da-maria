@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Livraria da Maria</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+    <div class="conteudo-cabecalho">
+
+        <h1>Livraria da Maria</h1>
+
+        <p class="descricao">
+            Os melhores CLÁSSICOS para VOCE.
+        </p>
+    </div>
+</header>
+
+    <main class="container">
+
+        <section class="boas-vindas">
+            <div>
+                <h2>Explore nossos livros e escolha sua próxima leitura!</h2>
+            </div>
+
+            <div class="resumo">
+                <div class="resumo-item">
+                    <p>Livros disponíveis</p>
+                    <strong id="totalEstoque">0</strong>
+                </div>
+
+                <div class="resumo-item">
+                    <p>Livros vendidos</p>
+                    <strong id="totalVendidos">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="titulo-secao">✦ Nossa estante ✦</h2>
+
+        <section class="produtos" id="listaProdutos">
+            
+        </section>
+
+        <footer>
+            <p>Feito com carinho e muitas histórias.</p>
+            <p>Livraria da Maria © 2026</p>
+        </footer>
+
+    </main>
+
+    <script>
+        
+class Produto {
+    constructor(nomeProduto, preco, autor, categoria, imagem) {
+        this.nome = nomeProduto;
+        this.preco = preco;
+        this.autor = autor;
+        this.categoria = categoria;
+        this.imagem = imagem;
+        this.estoque = 10;
+        this.vendidos = 0;
+    }
+
+    vender() {
+        if (this.estoque > 0) {
+            this.estoque--;
+            this.vendidos++;
+
+            alert(
+                "Você vendeu: " + this.nome +
+                "\nRestam no estoque: " + this.estoque
+            );
+
+            atualizarLoja();
+        } else {
+            alert("O livro " + this.nome + " acabou!");
+        }
+    }
+}
+
+     
+const produtos = [
+    new Produto(
+        "Noites Brancas",
+        49.90,
+        "Dostoievski",
+        "Clássico Romance",
+        "imagens/noitesbrancas.jpeg"
+    ),
+
+    new Produto(
+        "Primeiro Amor",
+        39.90,
+        "Ivan Turgueniev",
+        "Clássico Romance",
+        "imagens/primeiroamor.jpeg"
+    ),
+
+    new Produto(
+        "A Morte de Ivan Ilitch",
+        59.90,
+        "Liev Tolstói",
+        "Clássico",
+        "imagens/amorte.jpeg"
+    ),
+
+    new Produto(
+        "A Hora da Estrela",
+        29.90,
+        "Clarice Lispector",
+        "Clássico",
+        "imagens/ahora.jpeg"
+    ),
+
+    new Produto(
+        "Água Viva",
+        29.90,
+        "Clarice Lispector",
+        "Clássico",
+        "imagens/aguaviva.jpeg"
+    ),
+
+    new Produto(
+        "Sonhos d'ouro",
+        34.90,
+        "Jose de Alencar",
+        "Clássico Romance",
+        "imagens/sonhos.jpeg"
+    )
+];
+
+        
+        function formatarPreco(valor) {
+            return valor.toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
+        }
+
+        
+        function atualizarLoja() {
+            const lista = document.getElementById("listaProdutos");
+
+            lista.innerHTML = "";
+
+            produtos.forEach((produto, indice) => {
+
+                const card = document.createElement("article");
+                card.className = "card-livro";
+
+                card.innerHTML = `
+                    <div class="capa-livro">
+                        <span class="categoria">
+                            ${produto.categoria}
+                        </span>
+
+                        
+                <img class="imagem-livro"
+                        src="${produto.imagem}"
+                        alt="Capa do livro ${produto.nome}"
+                    >
+                        <h3>${produto.nome}</h3>
+                        <p class="autor">${produto.autor}</p>
+                    </div>
+
+                    <div class="info-livro">
+                        <p class="preco">
+                            ${formatarPreco(produto.preco)}
+                        </p>
+
+                        <p class="estoque">
+                            📦 Estoque: ${produto.estoque}
+                        </p>
+
+                        <p class="vendidos">
+                            🛍️ Vendidos: ${produto.vendidos}
+                        </p>
+
+                        <button
+                            class="botao-vender"
+                            onclick="clicouNoBotao(${indice})"
+                            ${produto.estoque === 0 ? "disabled" : ""}
+                        >
+                            ${produto.estoque === 0
+                                ? "Esgotado"
+                                : "Vender livro"}
+                        </button>
+                    </div>
+                `;
+
+                lista.appendChild(card);
+            });
+
+            atualizarResumo();
+        }
+
+        
+        function atualizarResumo() {
+            let estoqueTotal = 0;
+            let vendidosTotal = 0;
+
+            produtos.forEach(produto => {
+                estoqueTotal += produto.estoque;
+                vendidosTotal += produto.vendidos;
+            });
+
+            document.getElementById("totalEstoque").textContent =
+                estoqueTotal;
+
+            document.getElementById("totalVendidos").textContent =
+                vendidosTotal;
+        }
+
+        
+        function clicouNoBotao(indice) {
+            produtos[indice].vender();
+        }
+
+        
+        atualizarLoja();
+    </script>
+
+</body>
+</html>
